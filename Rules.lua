@@ -12,14 +12,14 @@ Rules.FOREVER = {
 	hitSuppression = false, -- gone in Forever (Measured, gunba CORE-001)
 	dualWieldPenalty = 19, -- Forever's sheet code also uses 19 (Datamined)
 	lowLevelAvoidance = true, -- dodge, parry and block shrink below level 10 too (Measured)
-	-- Monster crit chance on you (Measured). Under a gap of 10 between its
-	-- skill and your defense: 11 crits in 6,734 landed swings in the author's
-	-- logs (0.16%, character levels 1-17), and 12 in 6,907 in public Warcraft
-	-- Logs dungeon runs up to Dire Maul (0.17%). From 10 up: 5 in 259 swings
-	-- (1.9%, 95% range 0.6-4.5%). The lower of this and Classic's formula, so
-	-- defense can still make you crit immune (Not confirmed in Forever).
-	-- Level 63 raid bosses keep Classic's formula until they are measured.
-	monsterCrit = { gap = 10, below = 0.2, above = 2, classicFromLevel = 63 },
+	-- Monster crit chance on you (Measured), since a server change on December 1,
+	-- 2026. Monsters below level 10 almost never crit: 3 in 7,102 landed swings.
+	-- From level 10 up: the Classic formula, about a fifth lower: 306 crits in
+	-- 7,866 landed swings in the author's logs (3.9%) where Classic gives 394
+	-- (5.0%), at every defense gap. Raid bosses: players not tanking were crit
+	-- 5.2% in public Warcraft Logs raids, close to Classic, so level 63 keeps
+	-- Classic's formula. Before December 1 it was about 0.2%.
+	monsterCrit = { minLevel = 10, scale = 0.8, classicFromLevel = 63 },
 }
 Rules.CLASSIC = {
 	name = "Classic Era",
@@ -224,8 +224,8 @@ end
 -- sheet code, Camelot/PaperDollFrameStats.lua (Datamined: Blizzard's model,
 -- not yet shown in game); the dodge, parry and block adjustment and the roll
 -- order are the simulators' (Simulator). Forever logs at levels 1-14 fit the
--- miss, dodge, parry, block and crushing numbers; monster crits did not, so
--- Forever uses monsterCrit (Measured).
+-- miss, dodge, parry, block and crushing numbers; Forever monster crits follow
+-- monsterCrit (Measured).
 -- c: rules, playerLevel, targetLevel, defense, dodge, parry, block (sheet values),
 --    shieldBlock (bool), special (bool), behind (bool)
 Rules.SHIELD_BLOCK = 75
@@ -270,16 +270,13 @@ function Rules.EstimateDefense(c)
 
 	local mc = c.rules and c.rules.monsterCrit
 	local classic = Clamp(5 + gap * 0.04)
-	if mc and c.targetLevel < mc.classicFromLevel then
-		local rate = gap < mc.gap and mc.below or mc.above
-		e.crit = math.min(rate, classic)
-		if e.crit < rate then
-			why.crit = { { "Your defense " .. c.defense .. " is high enough to lower it (gap " .. gap .. ")", e.crit } }
-		elseif gap < mc.gap then
-			why.crit = { { "Forever: its skill is under " .. mc.gap .. " above your defense (gap " .. gap .. ")", e.crit } }
-		else
-			why.crit = { { "Forever: its skill is " .. mc.gap .. " or more above your defense (gap " .. gap .. ")", e.crit } }
-		end
+	if mc and c.targetLevel < mc.minLevel then
+		e.crit = 0
+		why.crit = { { "Forever: monsters below level " .. mc.minLevel .. " almost never crit", 0 } }
+	elseif mc and c.targetLevel < mc.classicFromLevel then
+		e.crit = classic * mc.scale
+		why.crit = Lines({ "Base crit", 5 }, { "Your defense " .. c.defense .. " vs its skill " .. skill, gap * 0.04 },
+			classic > 0 and { "Forever: about a fifth lower", e.crit - classic } or false)
 	else
 		e.crit = classic
 		why.crit = Lines({ "Base crit", 5 }, { "Your defense " .. c.defense .. " vs its skill " .. skill, gap * 0.04 })

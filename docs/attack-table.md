@@ -222,7 +222,7 @@ Your **defense** is a skill, like weapon skill, that rises as monsters hit you. 
 | Miss | `5% - gap * 0.04%` | **Datamined**; fits the [Forever logs](#forever-logs) |
 | Dodge, parry, block | Your own chance from the character sheet, minus `0.04%` per point the monster's skill is above your level × 5 | **Simulator** for the adjustment, which is not in Blizzard's code; fits the Forever logs |
 | Crit, Classic | `5% + gap * 0.04%`; enough defense makes you immune (440 at level 60 against a +3 boss) | **Datamined**, the same formula; **Not confirmed** for Classic itself: community wikis (wowwiki and vanilla-wow fandom, "Critical strike" and "Defense"), sourcing unclear. Both Forever simulators assume it (**Simulator**: [gunba `target.go`](https://github.com/gunba/wow-forever-sim/blob/forever/sim/core/target.go), [lovelaced `enemies.toml`](https://github.com/lovelaced/forever-sim/blob/main/data/base/enemies.toml)) |
-| Crit, Forever | About 0.2% while the gap is under 10 (none at all before November 10); about 1 to 2% from 10 up, a fifth to a third of the Classic formula. Never more than the Classic formula, so defense may still make you immune | **Measured** at character levels 1 to 17 and in public dungeon logs up to level 60 ([Public dungeon logs](#public-dungeon-logs)); **Not confirmed** for level 63 raid bosses, where the addon keeps the Classic formula. See [Monsters rarely crit](#monsters-rarely-crit) |
+| Crit, Forever | Since December 1, 2026: monsters of level 10 and up crit you about 4% of the time, about a fifth below the Classic formula, and defense still lowers it; monsters below level 10 almost never crit. Raid bosses crit players who are not tanking about 5% of the time, and tanks 0 to 4.5%. Before December 1: about 0.2% while the gap was under 10, about 1 to 2% from 10 up | **Measured**, [Monster crits since December 1](#monster-crits-since-december-1) and [Public raid logs](#public-raid-logs), from a server change Blizzard has not announced. Earlier rates: [Monsters rarely crit](#monsters-rarely-crit) |
 | Crushing blow | `gap * 2% - 15%`, only when the gap is 15 or more; defense counts only up to your level × 5 | **Datamined**, and **Measured** in [Forever logs](#monsters-rarely-crit): none below a gap of 15, 20 against 26.6 predicted from 15 to 19. 15% from a boss at level 60, none from +2; lovelaced's simulator gives +2 monsters 5% |
 
 **Abilities** never crush, and their crit is a second roll on the hits (**Simulator**, lovelaced). **From behind**, players are assumed to dodge but not parry or block (**Not confirmed**; lovelaced assumes it).
@@ -260,6 +260,7 @@ The author's own combat logs from WoW Forever, written by the game with `/combat
 | November 13–17, 2026 (12 logs) | 1.60.1.70938 and 70959 (first seen November 17) | A dual-wielding Rogue at levels 13–19: 9,187 white swings at monsters of known level. A Warrior, a Shaman and a Priest with one weapon, levels 8–20: 2,480 white swings. Every player in view: 14,549 landed monster swings at players, 36 crits |
 | November 18–22, 2026 (10 logs) | 1.60.1.70959 and 71037 (first seen November 20) | A Shaman and a Priest with one weapon, levels 13–18: 639 white swings at monsters of known level. Three characters at levels 13–18: 1,478 monster white swings of known level at them. Every player in view: 19,836 landed monster swings at players, 44 crits |
 | November 22–23, 2026 (6 logs) | 1.60.1.71037 | A Shaman, a Warrior and a Mage, levels 16–23: 2,022 monster white swings of known level at them, monster levels 10 to 25. Every player in view: 7,151 landed monster swings at players, 28 crits |
+| November 22 to December 12, 2026 (41 logs) | 1.60.1.71037 to 71346 | Six characters at levels 1–30, a new Druid among them: 13,013 monster white swings of known level at them from November 28, the oldest stat snapshot left in the save file. Every player in view: 132,615 landed monster swings at players and 22,044 at pets; 13,802 monster spell and ranged hits on players and pets. Used in [Monster crits since December 1](#monster-crits-since-december-1) |
 
 #### Your swings
 
@@ -328,6 +329,8 @@ The rule still held after the November 6 client update: every player's 937 white
 Monster misses, your dodge, parry and block against them, and crushing blows all fit the formulas in [Monsters' attacks on you](#monsters-attacks-on-you). For a warrior with a shield, over 1,015 swings: miss 5.8% logged against 5.4% predicted, dodge 7.5% against 7.9%, parry 4.6% against 5.4%, block 6.8% against 6.0%. Crushing blows: 4 where 6.9 were expected, all on a character whose defense lagged.
 
 #### Monsters rarely crit
+
+**These rates held until November 30, 2026.** Since December 1, monsters of level 10 and up crit close to Classic's rate; see [Monster crits since December 1](#monster-crits-since-december-1).
 
 Forever's monsters crit far less often than Classic's formula, at every defense gap seen so far. All 36 logs from November 6 to 12 (builds 70840 to 70938), monster levels 1 to 38 hitting the author's characters of levels 1 to 17. The gap is worked out per swing: the monster's level × 5 minus the character's defense from the latest snapshot, counting defense only up to level × 5 as the crushing rule does. "Classic predicts" uses `5% + gap * 0.04%` on every swing.
 
@@ -402,7 +405,7 @@ Other players' public reports on [Warcraft Logs Forever](https://forever.warcraf
 - **The same rate as the author's logs** (0.16% under a gap of 10), and no rise with level: Dire Maul, a dungeon for levels 55 to 60, had 1 crit in 547 swings. Classic would give over 340 crits across these runs. The runs include elite monsters and dungeon bosses.
 - **Most crits fell on tanks**, whose defense keeps up. Two players who weren't tanking in one Wetlands run were crit in 2 of 40 and 1 of 29 swings, which fits about 2% once defense falls behind.
 - **Crushing blows start at a gap of 15, as in Classic.** None below 15 in either set; from 15 to 19, 20 against 26.6 predicted across both sets, and from 25 up, 17 against 20.6 in the later logs. The November 18 to 22 logs again show none below 15 and fewer than predicted from 15 to 19 (21 against 28), so across all three sets that band has 41 against 55; from 20 up they give 18 against 17. The November 22 and 23 logs show none below 15, 6 against 7.5 from 15 to 19 (47 against 62.5 across all four sets), and 4 against 9.1 from 25 up: a Mage 8 levels below level 24 and 25 monsters took 2 in 9 landed swings, where Classic gives about 80%. Nine swings from two kinds of monster cannot show whether crushing blows stop rising with the gap.
-- **Not covered:** level 63 raid bosses, since Forever's raids open on December 9.
+- **Raid bosses:** see [Public raid logs](#public-raid-logs).
 
 #### Crits under a gap of 10 since November 10
 
@@ -427,40 +430,63 @@ Every player in view shows the same rise: 22 crits in 21,002 landed monster swin
 
 Blizzard confirms that monsters can crit in Forever: the [Deep Dive Panel Recap](https://news.blizzard.com/en-us/article/24303313/world-of-warcraft-forever-deep-dive-panel-recap) redesigns Reckoning "to work for tanks who are immune to critical hits", and the [October 8 development notes](https://us.forums.blizzard.com/en/wow/t/2360696/5) fix Rage "from taking critical strikes or crushing blows" (**Blizzard**). No Blizzard post, simulator or fan site gives a Forever chance; a search on November 9, 2026 found none.
 
-## What rare monster crits mean in play
+#### Monster crits since December 1
 
-What follows from the [measured crit rates](#monsters-rarely-crit) for monsters below level 63. The numbers are worked out from the formulas and measurements above; none of the advice has been tested in play (**Not confirmed**).
+Between 22:40 on November 30 and 16:00 on December 1, 2026, monster crits went back to about Classic's rate. The client stayed on build 71139 across the change, so it was made on the servers. Blizzard's [December 1 hotfixes](https://worldofwarcraft.blizzard.com/en-us/news/24315281/wow-forever-hotfixes-november-9-2026) raise the damage of outdoor monsters by 20% and players' health by about 25%, but do not mention crits (**Blizzard**), and [maxdps's list of unlisted changes](https://maxdps.com/forever/patch-notes/unlisted), which reads only the client files, has nothing either (both checked December 12).
 
-**Steadier damage, not much less of it.** A crit does double damage, so Classic's 5% crits add about 5% to the damage a monster's swings do. In Forever, that drops to about 0.2% while your defense keeps up. The bigger change is in spikes: two crits in a row, which could take half a tank's health in Classic, almost never happen.
+Every player in view, landed monster melee swings by monster level. The log gives neither players' level nor their defense, so these mix tanks with everyone else:
 
-**Defense is worth less while leveling.** In Classic, much of defense's value was pushing crits off the table, which is why tanks aimed for 440 defense against raid bosses. Below level 63 in Forever, crits are already near zero, so a point of defense above your level × 5 adds only its 0.04% each to miss, dodge, parry and block. Stamina, armor and dodge or parry gear give more. Level 63 bosses are untested and the raids open December 9, so keep defense gear until someone measures them.
+| Monster level | Swings, November 22–30 | Crits | Swings, December 1–12 | Crits |
+|---|---|---|---|---|
+| 1 to 9 | 506 | 0 | 7,102 | 3 (0.04%) |
+| 10 to 19 | 25,884 | 87 (0.34%) | 3,042 | 159 (5.2%) |
+| 20 to 29 | 10,209 | 23 (0.23%) | 24,982 | 1,273 (5.1%) |
+| 30 to 40 | 418 | 5 (1.2%) | 2,269 | 120 (5.3%) |
 
-**Keep your defense skill trained.** The crit rate jumps from about 0.2% to about 1 to 2% once the gap reaches 10. That happens:
+The change stops sharply at level 10: from December 1, level 9 monsters landed 1,212 swings with no crit, and level 10 monsters crit 30 times in 513 (5.8%).
 
-- against monsters 2 or more levels above you; or
-- when your defense skill falls behind your level. It rises only when monsters hit you, so it lags on characters who level mostly at range or by healing.
+The author's characters from December 1, against monsters of level 10 and up, measured as in [Monsters rarely crit](#monsters-rarely-crit):
 
-At 2%, it is still well under Classic's 5.4% from a +2 monster.
+| Gap | Swings | Landed | Crits | Classic predicts | Crushing blows | Crushing predicted |
+|---|---|---|---|---|---|---|
+| Under 5 | 5,854 | 4,354 | 152 (3.5%) | 199 | 0 | 0 |
+| 5 to 9 | 1,255 | 1,029 | 47 (4.6%) | 54 | 0 | 0 |
+| 10 to 14 | 1,314 | 1,097 | 48 (4.4%) | 60 | 0 | 0 |
+| 15 to 19 | 878 | 714 | 31 (4.3%) | 41 | 100 | 136 |
+| 20 to 24 | 646 | 523 | 18 (3.4%) | 31 | 124 | 144 |
+| 25 and up | 196 | 149 | 10 (6.7%) | 9 | 54 | 63 |
 
-**Crushing blows are now the main spike.** Monsters 3 or more levels above you still land crushing blows (150% damage) 15% of the time or more, as in Classic, and defense above your level × 5 does not lower them. Against +3 elites, crushing blows matter more than crits.
+- **About a fifth below Classic:** 306 crits in 7,866 landed swings, 3.9% (95% range 3.5% to 4.3%), where Classic's formula predicts 394 (5.0%). That shortfall is far too large to be chance, and it shows at every gap.
+- **Defense still counts:** the lowest band, mostly monsters below the character's level, has the lowest rate, as the formula says.
+- **Crushing blows are unchanged:** none under a gap of 15, and 278 from 15 up against 343 predicted, low as in every earlier set.
+- **Pets:** monsters crit Hunter and Warlock pets 605 times in 12,002 landed swings (5.0%) from December 1, against 28 in 10,042 (0.28%) before. The log gives no pet's level or defense.
+- **Monster spells never crit:** 0 crits in 13,802 monster spell and ranged hits on players and pets from November 22 to December 12, before and after the change; 4,364 of them were physical abilities.
 
-| Where | What it allows |
-|---|---|
-| Dungeons | Bigger pulls. With fewer spikes, healers can rely on slower, larger, more efficient heals and top tanks off less |
-| Dungeons | Running a dungeon 1 or 2 levels above you is safer than in Classic. At 3 or more above, crushing blows return |
-| Open world | Classes that fight in melee range without a shield (Rogues, feral Druids, Enhancement Shamans, Retribution Paladins) take fewer spikes, so pulling two or three monsters, or fighting an elite 1 or 2 levels up, carries less risk |
+#### Public raid logs
 
-**Talents that trigger when you are crit** rarely do. From Forever's talent tables ([wago.tools](https://wago.tools/db2/TraitNode?build=1.60.1.70888), build 70888; **Datamined**):
+Forever's raids opened on December 9. These are other players' public reports on [Warcraft Logs Forever](https://forever.warcraftlogs.com/), read on December 12: each report's boss fights (kills and wipes), damage taken filtered to melee, summed per player. Adds that fight beside the boss are included, the view gives no defense, and players with 300 or more landed swings are counted as tanks.
 
-| Talent | Class | Trigger | What happens now |
-|---|---|---|---|
-| Blood Craze | Warrior (Fury) | Being crit, or one hit of more than 20% of your health | Rarely procs. A player on a Forever Discord watched their combat log for 2 hours and saw it never proc (**Not confirmed**: one player's report) |
-| Reckoning | Paladin (Protection) | Being crit (20 to 100%), or blocking (8 to 40%) | The block trigger does nearly all the work |
-| Martyrdom | Priest (Discipline) | Being crit by a melee or ranged attack | Almost never procs from monster melee |
+| Report | Raid | Tanks: landed swings | Crits | Others: landed swings | Crits |
+|---|---|---|---|---|---|
+| [a7LDT3xgXRG4wjBV](https://forever.warcraftlogs.com/reports/a7LDT3xgXRG4wjBV?boss=-2&difficulty=0&type=damage-taken&ability=1) | Hyjal Summit | 441 | 0 | 226 | 6 |
+| [GxCpwQB94D8jnatZ](https://forever.warcraftlogs.com/reports/GxCpwQB94D8jnatZ?boss=-2&difficulty=0&type=damage-taken&ability=1) | Hyjal Summit | 4,836 (3 tanks) | 185: 4.5%, 4.3% and 1.0% | 1,643 | 90 |
+| [FwfP2WaGkgXhxrY1](https://forever.warcraftlogs.com/reports/FwfP2WaGkgXhxrY1?boss=-2&difficulty=0&type=damage-taken&ability=1) | Hyjal Summit | 7,875 (4 tanks) | 123: 0.7%, 3.6% (a Druid), 0.6% and 3.8% | 1,835 | 95 |
+| [xY1RTjyvnGw8hPJf](https://forever.warcraftlogs.com/reports/xY1RTjyvnGw8hPJf?boss=-2&difficulty=0&type=damage-taken&ability=1) | Onyxia's Lair | 830 (2 tanks) | 11: 0% and 3.2% | 144 | 8 |
+| **Total** | | **13,982** | **319 (2.3%)** | **3,848** | **199 (5.2%)** |
 
-Warrior Enrage (any damaging attack) and Paladin Redoubt (any melee attack) do not need crits and are unaffected.
+- **Raid bosses crit as in Classic.** Players who are not tanking were crit 5.2% of the time (95% range 4.5% to 5.9%), close to the Classic formula's 5.6% for a level 63 boss against 300 defense.
+- **Some tanks look crit immune.** Two tanks took no crit in 441 and 489 landed swings, and others 0.6 to 4.5%, which fits defense pushing crits off the table as in Classic. Without their defense, the reports cannot show whether Forever's immunity point is Classic's 440.
 
-**Not covered** by the measurements: level 63 raid bosses, monster spell crits (only melee swings were counted), and crits on hunter and warlock pets.
+## What monster crits mean in play
+
+Until November 30, monsters almost never crit ([Monsters rarely crit](#monsters-rarely-crit)), and defense was worth little while leveling. Since December 1 that no longer holds: monsters of level 10 and up, raid bosses included, crit nearly as often as Classic's formula says ([Monster crits since December 1](#monster-crits-since-december-1)). What follows is worked out from those measurements; none of it has been tested in play (**Not confirmed**).
+
+- **Defense counts again**, as in Classic. Each point of the monster's skill above or below your defense moves its crit chance by about 0.04%, and raid tanks will want enough defense to be crit immune.
+- **Keep your defense skill trained.** It rises only when monsters hit you, so it lags on characters who level at range or by healing, and every point it falls behind adds crit chance.
+- **Monsters below level 10** still almost never crit.
+- **Crushing blows** from monsters 3 or more levels above you are unchanged: 15% or more, as in Classic.
+- **Talents that trigger when you are crit**, such as Blood Craze (Warrior), Reckoning (Paladin) and Martyrdom (Priest), proc about as often as in Classic again.
+- **Monster spells** never crit, before or after the change.
 
 ## What WoW Forever changes
 
@@ -468,13 +494,14 @@ Warrior Enrage (any damaging attack) and Paladin Redoubt (any melee attack) do n
 |---|---|---|
 | Table against +3 targets | 8% miss, 6.5% dodge, 14% parry, 40% glancing, 5% block in a 3,644-attack test: the same as Classic. Not at level 60 against a real boss | **Measured**, [gunba CORE-001](https://github.com/gunba/wow-forever-sim/blob/forever/docs/uncertainties.md#core-001) |
 | Monsters below level 10 | Miss, dodge, parry and block all scale with monster level ÷ 10 | **Measured**, [Forever logs](#monsters-below-level-10) |
-| Monster crits on you | About 0.2% while your defense keeps up, about 1 to 2% once it falls 10 or more behind, in dungeons up to level 60; Classic gives 5% and up. Raid bosses untested | **Measured**, [Forever logs](#monsters-rarely-crit) and [public dungeon logs](#public-dungeon-logs) |
+| Monster crits on you | Since December 1: about 4% from monsters of level 10 and up, a fifth below the Classic formula, and lowered by defense as in Classic; raid bosses crit players who are not tanking about 5%. Monsters below level 10 almost never crit. Before December 1: about 0.2% while your defense kept up | **Measured**, [Forever logs](#monster-crits-since-december-1) and [public raid logs](#public-raid-logs) |
+| Monster spell crits | None: 0 in 13,802 monster spell and ranged hits | **Measured**, [Forever logs](#monster-crits-since-december-1) |
 | Hit suppression | Gone: every point of hit counts; the one-weapon boss hit cap is 8% | **Measured**, 4,259 attacks, same summary |
 | Paladin Judgement | A ranged attack, using the ranged hit chance, since November 11; in Classic it is rolled as a spell. Whether it can be dodged, parried, blocked or crit like a ranged attack is untested | **Blizzard**, [November 11 hotfixes](https://worldofwarcraft.blizzard.com/en-us/news/24315281/wow-forever-hotfixes-november-9-2026) |
 | Judgement of Command | A melee attack that triggers on-hit effects, since November 13; Blizzard says it was the one Judgement treated as melee in Classic, and every other Judgement stays ranged. Whether it uses the melee hit chance is untested | **Blizzard**, [November 13 hotfixes](https://worldofwarcraft.blizzard.com/en-us/news/24315281/wow-forever-hotfixes-november-9-2026) |
 | Crit suppression against +3 | Still there | **Measured**, same summary |
 | Glancing damage | Damage lost per glance against higher-level targets is a known bug; about 24.6% at +3 | **Blizzard**, [known issues](https://us.forums.blizzard.com/en/wow/t/2352687); **Measured**, same summary |
-| Parry and block from behind | Monsters can parry and block from behind at very close range, a bug | **Blizzard**, [known issues, October 1](https://us.forums.blizzard.com/en/wow/t/2352687/6) |
+| Parry and block from behind | Monsters can parry and block from behind at very close range, a bug. Still so in the November 22 to December 12 logs: where the landed swings on both sides put the attacker behind, monsters parried 117 times, where their front would give about 147 | **Blizzard**, [known issues, October 1](https://us.forums.blizzard.com/en/wow/t/2352687/6); **Measured**, [Forever logs](#forever-logs) |
 | Racial weapon skill | Gone: Human Sword Specialization became Ruthless (+1% crit); the Orc and Dwarf weapon racials were removed | **Blizzard**, [October 15 notes](https://eu.forums.blizzard.com/en/wow/t/631316/6) and [October 26 notes](https://us.forums.blizzard.com/en/wow/t/2360696/7) |
 | Items with weapon skill | Give less per item; Edgemaster's Handguards reported at +1 instead of +7 | **Blizzard**, [Deep Dive Panel Recap](https://news.blizzard.com/en-us/article/24303313/world-of-warcraft-forever-deep-dive-panel-recap); **Not confirmed** for +1 ([Warcraft Tavern](https://www.warcrafttavern.com/forever/news/weapon-skills-in-world-of-warcraft-forever/)) |
 | Dodge and parry reduction | Some items reduce your chance to be dodged or parried; a flask's expertise aura removes 5% dodge | **Blizzard**, same recap; **Datamined**, [tzcnt README](https://github.com/tzcnt/WarriorSim/blob/master/data/forever/README.md) |
@@ -504,9 +531,9 @@ From Blizzard's interface code in [Gethe/wow-ui-source](https://github.com/Gethe
 
 ## Still open
 
-- Monster crits on you from level 63 raid bosses, and whether enough defense still makes you crit immune.
-- Whether build 70888 or higher character levels brought the first monster crits under a gap of 10.
-- Whether monster spells crit at the low Forever rate, and whether monsters crit pets at it.
+- What defense makes a tank crit immune against level 63 raid bosses. Raid reports show tanks with no crits, but not their defense.
+- Why monster crits since December 1 run about a fifth below the Classic formula.
+- Whether monsters crit pets at the same rate as players; 5.0% is seen, with no pet level in the log.
 - Whether monsters dodge ranged attacks, and whether Auto Shot's crit can be pushed off. A logged hunter would settle both.
 - The table at level 60 against a level 63 boss in Forever, and glancing damage after Blizzard's fix.
 - Why glancing blows ran about a quarter below the formula in the November 13–17 logs, after matching it earlier.
